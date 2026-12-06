@@ -19,3 +19,7 @@ jobs:
         run: pip install -r requirements-dev.txt
       - name: Run tests
         run: pytest -v
+  docker:
+    needs: test
+    if: github.event_name == 'push'
+    
