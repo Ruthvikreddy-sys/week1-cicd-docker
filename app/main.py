@@ -10,7 +10,7 @@ def create_app():
 
     @app.get("/")
     def index():
-        return jsonify(message="Hello!", version=APP_VERSION, host=socket.gethostname())
+        return jsonify(message="Namaste!!", version=APP_VERSION, host=socket.gethostname())
 
     @app.get("/health")
     def health():
