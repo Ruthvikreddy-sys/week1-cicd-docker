@@ -27,7 +27,7 @@ jobs:
       - name: Get the code
         uses: actions/checkout@v4
       - name: ste up emulation (QEMU)
-        uses: docker/setup-qemu-acction@v3
+        uses: docker/setup-qemu-action@v3
       - name: set up Docker buildx
         uses: docker/setup-buildx-action@v3
       - name: Log into docekr Hub
