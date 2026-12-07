@@ -22,4 +22,27 @@ jobs:
   docker:
     needs: test
     if: github.event_name == 'push'
-    
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+      - name: ste up emulation (QEMU)
+        uses: docker/setup-qemu-acction@v3
+      - name: set up Docker buildx
+        uses: docekr/setup-buildx-action@v3
+      - name: Log into docekr Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{vars.DOCKERHUB_USERNAME}}
+          passwrod: ${{secrets.DOCKERHUB_TOKEN}}
+      - name: Build and push
+        uses: docekr/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ${{vars.DOCKERHUB_USERNAME}}/week1-app:${{github.sha}}
+            ${{vars.DOCKERHUB_USERBAME}}/week1-app:latest
+
+
