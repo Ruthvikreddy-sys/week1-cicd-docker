@@ -43,6 +43,6 @@ jobs:
           push: true
           tags: |
             ${{vars.DOCKERHUB_USERNAME}}/week1-app:${{github.sha}}
-            ${{vars.DOCKERHUB_USERBAME}}/week1-app:latest
+            ${{vars.DOCKERHUB_USERNAME}}/week1-app:latest
 
 
