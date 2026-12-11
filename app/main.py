@@ -20,6 +20,9 @@ def create_app():
     def greet():
         name = request.args.get("name", "world")
         return jsonify(greeting=f"Hello, {name}!")
+    @app.get("/version")
+    def version():
+        return jsonify(version=APP_VERSION)
 
     return app
 

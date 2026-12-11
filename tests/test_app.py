@@ -10,3 +10,6 @@ def test_health():
 
 def test_greet():
     assert client.get("/api/greet?name=Aashish").get_json()["greeting"] == "Hello, Aashish!"
+
+def test_version():
+    assert client.get("/version").status_code==200
